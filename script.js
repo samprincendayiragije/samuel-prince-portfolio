@@ -55,4 +55,110 @@
       element.classList.add("is-visible");
     });
   }
+
+  const statusElement = document.getElementById("action-status");
+  let statusTimeout;
+
+  function showStatus(message, isError) {
+    if (!statusElement) return;
+    statusElement.textContent = message;
+    statusElement.classList.toggle("is-error", Boolean(isError));
+    statusElement.classList.add("is-visible");
+    window.clearTimeout(statusTimeout);
+    statusTimeout = window.setTimeout(function () {
+      statusElement.classList.remove("is-visible");
+    }, 4200);
+  }
+
+  async function copyText(value, successMessage) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = value;
+        temporaryInput.setAttribute("readonly", "");
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+        if (!copied) throw new Error("Copy command was not successful.");
+      }
+      showStatus(successMessage, false);
+      return true;
+    } catch (error) {
+      showStatus("Copy was blocked by your browser. Please copy the text manually.", true);
+      return false;
+    }
+  }
+
+  const copyEmailButtons = document.querySelectorAll("[data-copy-email]");
+  copyEmailButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      copyText("ndayiragijesamprince@gmail.com", "Email address copied.");
+    });
+  });
+
+  const shareButtons = document.querySelectorAll("[data-share-page]");
+  shareButtons.forEach(function (button) {
+    button.addEventListener("click", async function () {
+      const shareData = {
+        title: "Samuel Prince — Software Developer",
+        text: "Explore Samuel Prince's portfolio.",
+        url: window.location.href.split("#")[0]
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            showStatus("Sharing was unavailable. Copying the website link instead.", true);
+            await copyText(shareData.url, "Portfolio link copied.");
+          }
+        }
+      } else {
+        await copyText(shareData.url, "Portfolio link copied.");
+      }
+    });
+  });
+
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) return;
+
+      const formData = new FormData(contactForm);
+      const name = String(formData.get("name") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const subjectInput = String(formData.get("subject") || "").trim();
+      const message = String(formData.get("message") || "").trim();
+
+      if (!name || !email || message.length < 8) {
+        showStatus("Please complete the required fields before continuing.", true);
+        return;
+      }
+
+      const subject = subjectInput || "Portfolio enquiry from " + name;
+      const body = [
+        "Hello Samuel,",
+        "",
+        message,
+        "",
+        "Name: " + name,
+        "Email: " + email
+      ].join("\n");
+
+      const mailtoUrl = "mailto:ndayiragijesamprince@gmail.com"
+        + "?subject=" + encodeURIComponent(subject)
+        + "&body=" + encodeURIComponent(body);
+
+      showStatus("Opening your email app with the message ready to send.", false);
+      window.location.href = mailtoUrl;
+    });
+  }
 })();
