@@ -1,8 +1,75 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Samuel Prince | Portfolio</title><link rel="stylesheet" href="style.css"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070909">
+  <meta name="description" content="The portfolio of Samuel Prince, junior software developer based in Kigali, Rwanda.">
+  <title>Samuel Prince — Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-  <main><p class="eyebrow">JUNIOR SOFTWARE DEVELOPER</p><h1>Samuel Prince</h1><p>Building useful digital experiences with curiosity and care.</p><a href="mailto:ndayiragijesamprince@gmail.com">Get in touch</a></main>
+  <div class="progress" id="progress"></div>
+  <header class="nav">
+    <a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span>SAMUEL<br><small>SOFTWARE DEVELOPER</small></span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-grid"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> AVAILABLE FOR OPPORTUNITIES <span class="slash">/</span> KIGALI, RWANDA</div>
+        <h1>Building useful<br>things with <span class="gradient">technology.</span></h1>
+        <p class="hero-copy">I'm Samuel Prince — a junior software developer who enjoys solving problems, learning through building, and creating technology that helps people move forward.</p>
+        <div class="hero-actions"><a class="button primary" href="#work">Explore my work <span>↘</span></a><a class="button secondary" href="mailto:ndayiragijesamprince@gmail.com">Get in touch <span>↗</span></a></div>
+        <div class="hero-foot"><span>01 — INTRODUCTION</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </div>
+      <div class="hero-side"><div class="side-line"></div><span>DESIGN</span><span>DEVELOP</span><span>IMPROVE</span></div>
+    </section>
+    <section class="section about" id="about">
+      <div class="section-label reveal"><span>01 / ABOUT</span><span>THE PERSON BEHIND THE CODE</span></div>
+      <div class="about-layout">
+        <h2 class="reveal">Curious by nature.<br><span class="muted">Driven to create.</span></h2>
+        <div class="about-text reveal"><p>I’m a software development graduate from Hanika Anglican Integrated Polytechnics. My experience includes collaborating with developers, supporting software training, and helping clients access digital services.</p><p>I believe good technology starts with understanding real problems. I’m focused on growing my skills, contributing to meaningful projects, and becoming a better developer with every build.</p><a class="text-link" href="mailto:ndayiragijesamprince@gmail.com">Let's build something useful <span>↗</span></a></div>
+      </div>
+      <div class="stats reveal"><div><strong>2025</strong><span>EDUCATION PERIOD*</span></div><div><strong>3</strong><span>EXPERIENCE ENGAGEMENTS</span></div><div><strong>KG</strong><span>BASED IN RWANDA</span></div></div>
+      <p class="tiny-note">*Education period listed as 2024–2025 in my CV.</p>
+    </section>
+    <section class="section work" id="work">
+      <div class="section-label reveal"><span>02 / SELECTED WORK</span><span>PROJECTS & CONTRIBUTIONS</span></div>
+      <div class="section-heading reveal"><h2>Work that moves<br><span class="muted">ideas forward.</span></h2><p>A selection of my project involvement and development journey.</p></div>
+      <div class="project-list">
+        <article class="project-card reveal"><div class="project-number">01</div><div class="project-main"><div class="project-top"><span class="tag">COMMUNITY / OPEN SOURCE</span><span class="project-arrow">↗</span></div><h3>Open Source Kigali</h3><p>Contributed as part of a collaborative developer sprint, working alongside other developers and teams on projects.</p><a href="https://oskigali.org" target="_blank" rel="noreferrer" class="text-link">Visit project <span>↗</span></a></div><div class="project-aside"><span>01 MONTH</span><span>KIGALI, RWANDA</span></div></article>
+        <article class="project-card reveal"><div class="project-number">02</div><div class="project-main"><div class="project-top"><span class="tag">PERSONAL PROJECT</span><span class="project-arrow">↗</span></div><h3>Personal Portfolio</h3><p>A personal website created to present my work, interests, and development journey.</p><a href="https://portfolio-50.vercel.app" target="_blank" rel="noreferrer" class="text-link">View previous portfolio <span>↗</span></a></div><div class="project-aside"><span>PERSONAL</span><span>WEB</span></div></article>
+      </div>
+    </section>
+    <section class="section experience" id="experience">
+      <div class="section-label reveal"><span>03 / EXPERIENCE</span><span>LEARNING THROUGH DOING</span></div>
+      <h2 class="reveal">Every experience<br><span class="muted">adds a new skill.</span></h2>
+      <div class="timeline">
+        <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-meta">01 MONTH <span>·</span> NYARUGENGE, KIGALI</div><div><h3>Software Training Intern</h3><p class="company">Terra Africa</p><p>Assigned to support the training of internship students in a software-training environment.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-meta">02 MONTHS <span>·</span> RUYENZI, KAMONYI</div><div><h3>Irembo / Iteme Services Agent</h3><p class="company">Digital public-service support</p><p>Assisted clients in accessing Irembo services and navigating service requests.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-meta">01 MONTH <span>·</span> KIGALI, RWANDA</div><div><h3>Open Source Kigali Contributor</h3><p class="company">Developer collaboration sprint</p><p>Collaborated with developers and development teams during a project sprint.</p></div></article>
+      </div>
+    </section>
+    <section class="section skills" id="skills">
+      <div class="section-label reveal"><span>04 / CAPABILITIES</span><span>WHAT I BRING</span></div>
+      <div class="skills-layout"><h2 class="reveal">Skills in progress.<br><span class="muted">A mindset for growth.</span></h2><div class="skill-grid reveal"><div>Software development <span>01</span></div><div>App development <span>02</span></div><div>Graphic design <span>03</span></div><div>Project design <span>04</span></div><div>Customer care services <span>05</span></div><div>Problem solving <span>06</span></div></div></div>
+      <p class="skill-note">I value collaboration, continuous learning, and improving through practical experience.</p>
+    </section>
+    <section class="section contact" id="contact">
+      <div class="section-label reveal"><span>05 / CONTACT</span><span>HAVE A PROJECT OR OPPORTUNITY?</span></div>
+      <div class="contact-inner reveal"><p class="eyebrow">LET'S MAKE SOMETHING MATTER</p><h2>Have a good idea?<br><span class="gradient">Let's talk.</span></h2><a class="button primary" href="mailto:ndayiragijesamprince@gmail.com">Send me an email <span>↗</span></a></div>
+      <div class="contact-details reveal"><a href="mailto:ndayiragijesamprince@gmail.com">ndayiragijesamprince@gmail.com</a><a href="tel:+250795120043">+250 795 120 043</a><span>Kigali, Rwanda</span></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span>SAMUEL<br><small>SOFTWARE DEVELOPER</small></span></a><span>© <span id="year"></span> SAMUEL PRINCE. BUILT WITH INTENTION.</span><a href="#home">BACK TO TOP ↑</a></footer>
   <script src="script.js"></script>
 </body>
 </html>
